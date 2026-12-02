@@ -1,0 +1,15 @@
+/Users/user/RiderProjects/дз7/дз7/bin/Debug/net10.0/дз7
+/Users/user/RiderProjects/дз7/дз7/bin/Debug/net10.0/дз7.deps.json
+/Users/user/RiderProjects/дз7/дз7/bin/Debug/net10.0/дз7.runtimeconfig.json
+/Users/user/RiderProjects/дз7/дз7/bin/Debug/net10.0/дз7.dll
+/Users/user/RiderProjects/дз7/дз7/bin/Debug/net10.0/дз7.pdb
+/Users/user/RiderProjects/дз7/дз7/obj/Debug/net10.0/дз7.GeneratedMSBuildEditorConfig.editorconfig
+/Users/user/RiderProjects/дз7/дз7/obj/Debug/net10.0/дз7.AssemblyInfoInputs.cache
+/Users/user/RiderProjects/дз7/дз7/obj/Debug/net10.0/дз7.AssemblyInfo.cs
+/Users/user/RiderProjects/дз7/дз7/obj/Debug/net10.0/дз7.csproj.CoreCompileInputs.cache
+/Users/user/RiderProjects/дз7/дз7/obj/Debug/net10.0/дз7.sourcelink.json
+/Users/user/RiderProjects/дз7/дз7/obj/Debug/net10.0/дз7.dll
+/Users/user/RiderProjects/дз7/дз7/obj/Debug/net10.0/refint/дз7.dll
+/Users/user/RiderProjects/дз7/дз7/obj/Debug/net10.0/дз7.pdb
+/Users/user/RiderProjects/дз7/дз7/obj/Debug/net10.0/дз7.genruntimeconfig.cache
+/Users/user/RiderProjects/дз7/дз7/obj/Debug/net10.0/ref/дз7.dll
