@@ -1,71 +1,104 @@
 ﻿using System;
 
-namespace Lab7_HomeTask
+namespace Lab7_OOP
 {
-    public class Building
+    public abstract class Person
     {
-        private static uint _lastBuildingNumber = 0;
-        private uint _buildingNumber;
-        private double _height;
-        private int _floors;
-        private int _apartments;
-        private int _entrances;
+        public string Name { get; set; }
+        public int Age { get; set; }
+        public string Id { get; set; }
+        public string Email { get; set; }
 
-        private static uint GenerateBuildingNumber()
+        protected Person()
         {
-            _lastBuildingNumber++;
-            return _lastBuildingNumber;
+            Name = "Неизвестно";
+            Age = 0;
+            Id = Guid.NewGuid().ToString().Substring(0, 8);
+            Email = "нет";
         }
 
-        public Building()
+        protected Person(string name, int age, string email) : this()
         {
-            _buildingNumber = GenerateBuildingNumber();
-            _height = 0;
-            _floors = 0;
-            _apartments = 0;
-            _entrances = 0;
+            Name = name;
+            Age = age;
+            Email = email;
         }
 
-        public Building(double height, int floors, int apartments, int entrances)
+        public abstract void Work();
+        public abstract string GetRole();
+        public void DisplayInfo() => Console.WriteLine($"Имя: {Name}, Возраст: {Age}, ID: {Id}, Почта: {Email}");
+        public void SendEmail(string message) => Console.WriteLine($"Отправка на {Email}: {message}");
+        public void UpdateEmail(string newEmail) { if (newEmail.Contains("@")) Email = newEmail; }
+    }
+
+    public class Student : Person
+    {
+        public string Group { get; set; }
+        public double AverageGrade { get; set; }
+
+        public Student() : base()
         {
-            _buildingNumber = GenerateBuildingNumber();
-            _height = height;
-            _floors = floors;
-            _apartments = apartments;
-            _entrances = entrances;
+            Group = "Без группы";
+            AverageGrade = 0;
         }
 
-        public uint BuildingNumber => _buildingNumber;
-        public double Height { get => _height; set => _height = value; }
-        public int Floors { get => _floors; set => _floors = value; }
-        public int Apartments { get => _apartments; set => _apartments = value; }
-        public int Entrances { get => _entrances; set => _entrances = value; }
-
-        public double CalculateFloorHeight() => _floors == 0 ? 0 : _height / _floors;
-        public double CalculateApartmentsPerEntrance() => _entrances == 0 ? 0 : (double)_apartments / _entrances;
-        public double CalculateApartmentsPerFloor() => _floors == 0 ? 0 : (double)_apartments / _floors;
-
-        public void PrintInfo()
+        public Student(string name, int age, string email, string group, double avgGrade) : base(name, age, email)
         {
-            Console.WriteLine($"Здание №{_buildingNumber}: Высота {_height} м, Этажей {_floors}, Квартир {_apartments}, Подъездов {_entrances}");
-            Console.WriteLine($"Высота этажа: {CalculateFloorHeight():F2} м, Квартир в подъезде: {CalculateApartmentsPerEntrance():F2}");
+            Group = group;
+            AverageGrade = avgGrade;
         }
+
+        public override void Work() => Console.WriteLine($"{Name} учится.");
+        public override string GetRole() => "Студент";
+        public void Study() => Console.WriteLine($"{Name} готовится к экзаменам.");
+    }
+
+    public class Teacher : Person
+    {
+        public string Department { get; set; }
+        public string Subject { get; set; }
+
+        public Teacher() : base()
+        {
+            Department = "Общая кафедра";
+            Subject = "Не задан";
+        }
+
+        public Teacher(string name, int age, string email, string department, string subject) : base(name, age, email)
+        {
+            Department = department;
+            Subject = subject;
+        }
+
+        public override void Work() => Console.WriteLine($"{Name} читает лекции по {Subject}.");
+        public override string GetRole() => "Преподаватель";
+        public void Teach() => Console.WriteLine($"{Name} ведет пару.");
     }
 
     class Program
     {
         static void Main()
         {
-            Console.WriteLine("Задача: Класс Здание с уникальным номером и методами вычислений.");
+            Console.WriteLine("Задача: Реализовать принципы ООП (абстракция, наследование, полиморфизм, инкапсуляция).");
             
-            Building b1 = new Building(30.5, 10, 120, 4);
-            Building b2 = new Building();
-            b2.Height = 50;
-            b2.Floors = 16;
-            b2.Apartments = 240;
-            b2.Entrances = 6;
-            b1.PrintInfo();
-            b2.PrintInfo();
+            Student student = new Student("Иван", 20, "ivan@mail.ru", "ПИ-21", 4.5);
+            Teacher teacher = new Teacher("Петр", 45, "petr@mail.ru", "ИТ", "Программирование");
+
+            Person[] people = { student, teacher };
+            foreach (var p in people)
+            {
+                p.DisplayInfo();
+                p.Work();
+                p.SendEmail("Привет");
+            }
+
+            student.Study();
+            teacher.Teach();
+            
+            Console.WriteLine("Введите новый email для студента:");
+            string newEmail = Console.ReadLine();
+            student.UpdateEmail(newEmail);
+            student.DisplayInfo();
         }
     }
 }
