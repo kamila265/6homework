@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Lab7_Ex2
+namespace Lab7_Ex3
 {
     public enum AccountType { Savings, Checking, Deposit }
 
@@ -17,18 +17,23 @@ namespace Lab7_Ex2
             return _lastAccountNumber.ToString();
         }
 
-        public BankAccount()
-        {
-            _accountNumber = GenerateAccountNumber();
-            _balance = 0;
-            _accountType = AccountType.Checking;
-        }
-
         public BankAccount(decimal balance, AccountType accountType)
         {
             _accountNumber = GenerateAccountNumber();
             _balance = balance;
             _accountType = accountType;
+        }
+
+        public void Deposit(decimal amount)
+        {
+            if (amount <= 0) return;
+            _balance += amount;
+        }
+
+        public void Withdraw(decimal amount)
+        {
+            if (amount <= 0) return;
+            if (_balance >= amount) _balance -= amount;
         }
 
         public void PrintInfo()
@@ -41,12 +46,13 @@ namespace Lab7_Ex2
     {
         static void Main()
         {
-            Console.WriteLine("Задача: Автогенерация уникального номера счета.");
+            Console.WriteLine("Задача: Добавить методы снятия и пополнения с проверкой баланса.");
             
-            BankAccount acc1 = new BankAccount(500, AccountType.Savings);
-            BankAccount acc2 = new BankAccount(1000, AccountType.Checking);
-            acc1.PrintInfo();
-            acc2.PrintInfo();
+            BankAccount account = new BankAccount(1000, AccountType.Savings);
+            account.Deposit(500);
+            account.Withdraw(2000);
+            account.Withdraw(1200);
+            account.PrintInfo();
         }
     }
 }
