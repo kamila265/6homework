@@ -1,44 +1,54 @@
 ﻿using System;
 
-namespace Lab7_Ex3
+namespace Lab7_HomeTask
 {
-    public enum AccountType { Savings, Checking, Deposit }
-
-    public class BankAccount
+    public class Building
     {
-        private static long _lastAccountNumber = 1000000000;
-        private string _accountNumber;
-        private decimal _balance;
-        private AccountType _accountType;
+        private static uint _lastBuildingNumber = 0;
+        private uint _buildingNumber;
+        private double _height;
+        private int _floors;
+        private int _apartments;
+        private int _entrances;
 
-        private static string GenerateAccountNumber()
+        private static uint GenerateBuildingNumber()
         {
-            _lastAccountNumber++;
-            return _lastAccountNumber.ToString();
+            _lastBuildingNumber++;
+            return _lastBuildingNumber;
         }
 
-        public BankAccount(decimal balance, AccountType accountType)
+        public Building()
         {
-            _accountNumber = GenerateAccountNumber();
-            _balance = balance;
-            _accountType = accountType;
+            _buildingNumber = GenerateBuildingNumber();
+            _height = 0;
+            _floors = 0;
+            _apartments = 0;
+            _entrances = 0;
         }
 
-        public void Deposit(decimal amount)
+        public Building(double height, int floors, int apartments, int entrances)
         {
-            if (amount <= 0) return;
-            _balance += amount;
+            _buildingNumber = GenerateBuildingNumber();
+            _height = height;
+            _floors = floors;
+            _apartments = apartments;
+            _entrances = entrances;
         }
 
-        public void Withdraw(decimal amount)
-        {
-            if (amount <= 0) return;
-            if (_balance >= amount) _balance -= amount;
-        }
+        public uint BuildingNumber => _buildingNumber;
+        public double Height { get => _height; set => _height = value; }
+        public int Floors { get => _floors; set => _floors = value; }
+        public int Apartments { get => _apartments; set => _apartments = value; }
+        public int Entrances { get => _entrances; set => _entrances = value; }
+
+        public double CalculateFloorHeight() => _floors == 0 ? 0 : _height / _floors;
+        public double CalculateApartmentsPerEntrance() => _entrances == 0 ? 0 : (double)_apartments / _entrances;
+        public double CalculateApartmentsPerFloor() => _floors == 0 ? 0 : (double)_apartments / _floors;
 
         public void PrintInfo()
         {
-            Console.WriteLine($"Счет: {_accountNumber}, Баланс: {_balance}, Тип: {_accountType}");
+            Console.WriteLine($"Здание №{_buildingNumber}: Высота {_height} м, Этажей {_floors}, Квартир {_apartments}, Подъездов {_entrances}");
+            Console.WriteLine($"Высота этажа: {CalculateFloorHeight():F2} м, Квартир в подъезде: {CalculateApartmentsPerEntrance():F2}");
         }
     }
 
@@ -46,13 +56,16 @@ namespace Lab7_Ex3
     {
         static void Main()
         {
-            Console.WriteLine("Задача: Добавить методы снятия и пополнения с проверкой баланса.");
+            Console.WriteLine("Задача: Класс Здание с уникальным номером и методами вычислений.");
             
-            BankAccount account = new BankAccount(1000, AccountType.Savings);
-            account.Deposit(500);
-            account.Withdraw(2000);
-            account.Withdraw(1200);
-            account.PrintInfo();
+            Building b1 = new Building(30.5, 10, 120, 4);
+            Building b2 = new Building();
+            b2.Height = 50;
+            b2.Floors = 16;
+            b2.Apartments = 240;
+            b2.Entrances = 6;
+            b1.PrintInfo();
+            b2.PrintInfo();
         }
     }
 }
