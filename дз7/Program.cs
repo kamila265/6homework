@@ -1,36 +1,35 @@
 ﻿using System;
 
-namespace Lab7_Ex1
+namespace Lab7_Ex2
 {
     public enum AccountType { Savings, Checking, Deposit }
 
     public class BankAccount
     {
+        private static long _lastAccountNumber = 1000000000;
         private string _accountNumber;
         private decimal _balance;
         private AccountType _accountType;
 
+        private static string GenerateAccountNumber()
+        {
+            _lastAccountNumber++;
+            return _lastAccountNumber.ToString();
+        }
+
         public BankAccount()
         {
-            _accountNumber = "Неизвестен";
+            _accountNumber = GenerateAccountNumber();
             _balance = 0;
             _accountType = AccountType.Checking;
         }
 
-        public BankAccount(string accountNumber, decimal balance, AccountType accountType)
+        public BankAccount(decimal balance, AccountType accountType)
         {
-            _accountNumber = accountNumber;
+            _accountNumber = GenerateAccountNumber();
             _balance = balance;
             _accountType = accountType;
         }
-
-        public void SetAccountNumber(string accountNumber) => _accountNumber = accountNumber;
-        public void SetBalance(decimal balance) => _balance = balance;
-        public void SetAccountType(AccountType accountType) => _accountType = accountType;
-
-        public string GetAccountNumber() => _accountNumber;
-        public decimal GetBalance() => _balance;
-        public AccountType GetAccountType() => _accountType;
 
         public void PrintInfo()
         {
@@ -42,13 +41,12 @@ namespace Lab7_Ex1
     {
         static void Main()
         {
-            Console.WriteLine("Задача: Создать класс счета с закрытыми полями и методами доступа.");
+            Console.WriteLine("Задача: Автогенерация уникального номера счета.");
             
-            BankAccount account = new BankAccount();
-            account.SetAccountNumber("123456");
-            account.SetBalance(1000);
-            account.SetAccountType(AccountType.Savings);
-            account.PrintInfo();
+            BankAccount acc1 = new BankAccount(500, AccountType.Savings);
+            BankAccount acc2 = new BankAccount(1000, AccountType.Checking);
+            acc1.PrintInfo();
+            acc2.PrintInfo();
         }
     }
 }
